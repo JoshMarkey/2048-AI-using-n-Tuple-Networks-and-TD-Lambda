@@ -4,6 +4,12 @@ This project implements a high-performance AI for the game 2048 using n-tuple ne
 
 The system combines classical reinforcement learning techniques with efficient function approximation, achieving strong performance through reward design and training strategies.
 
+## Demo
+
+<p align="center">
+  <img src="2048_GIF.gif" width="500"/>
+</p>
+
 ## Overview
 
 The agent learns to play 2048 through self-play using:
