@@ -56,7 +56,8 @@ int main()
 
         Agent agent(tupleSet);
         Game game(agent);
-        game.RunAuto(25, 131);
+        game.RunAuto(100, static_cast<unsigned int>(std::time(nullptr)));
+        return 0;
 
         //Prepare CSV for logging evaluation results
         std::ofstream resultsFile("TestResults.csv");
