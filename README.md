@@ -1,102 +1,62 @@
-# 2048 AI using n-Tuple Networks and TD(λ)
+# 2048 AI Framework
 
-This project implements a high-performance AI for the game 2048 using n-tuple networks and temporal-difference learning.
+This was my MSc dissertation project, in which I developed a reinforcement
+learning framework from scratch in C++ to train an agent to play 2048.
 
-The system combines classical reinforcement learning techniques with efficient function approximation, achieving strong performance through reward design and training strategies.
-
-## Demo
+The aim of the project was to explore a two-stream learning architecture,
+allowing the agent to learn from rewards and punishments independently.
 
 <p align="center">
-  <img src="2048_GIF.gif" width="500"/>
+    <img src="2048_GIF.gif" width="640"/>
 </p>
 
-## Overview
+## Implementation
 
-The agent learns to play 2048 through self-play using:
+I developed the entire system without external AI libraries, including
+the game environment, learning algorithms and training system.
 
-* n-tuple networks as a value function approximator
-* Temporal Difference learning with eligibility traces (TD(λ))
-* Experience replay for improved sample efficiency
-* Dual value streams for modelling positive and negative outcomes
+The agent uses temporal difference learning with eligibility traces (TD(λ)),
+alongside an n-tuple network to approximate the value of board states.
 
-## Key Features
+The network uses 17 overlapping patterns of four tiles, covering rows,
+columns and 2x2 squares. Each pattern has two lookup tables of 65,536
+entries, one for each learning stream.
 
-* TD(λ) learning with eligibility traces
-* Experience replay buffer
-* Symmetry-based state augmentation
-* Custom reward shaping strategy
-* Multi-thread friendly weight updates
-* Real-time playable and visualisable 2048 environment
+Other features I implemented include:
 
-## Architecture
-
-The system is composed of three main components:
-
-### Agent
-
-Selects actions using an epsilon-greedy policy based on the value function.
-
-### Trainer
-
-Handles learning using TD updates and manages experience replay.
-
-### n-Tuple Network
-
-Encodes board states into lookup tables using predefined patterns, allowing fast and scalable evaluation.
-
-## How It Works
-
-The board is encoded as a 1D feature array using log2 tile values.
-
-Each move is evaluated using multiple n-tuple patterns, which map board configurations to learned weights.
-
-The agent updates its value estimates using TD(λ), allowing it to learn from both immediate and delayed rewards.
-
-## Reward Design
-
-The reward function is split into two streams:
-
-* Positive rewards:
-
-  * Tile merges
-  * Survival time
-  * Keeping high-value tiles in optimal positions
-
-* Negative rewards:
-
-  * Loss of empty space
-  * Disruption of board structure
-  * Terminal states
-
-This dual-stream approach improves stability and learning performance.
-
-## Running the Project
-
-Build the project using your preferred C++ compiler.
-
-Run training:
-
-```bash
-./2048_ai
-```
-
-To visualise the agent, use the built-in game interface.
+- Experience replay
+- Rotational and reflective board symmetries
+- Custom reward functions
+- Multithreaded training using a shared network
+- Saving and loading trained models
+- Real-time visualisation using Raylib
 
 ## Results
 
-The agent is capable of consistently reaching high tile values (e.g. 512+ and beyond depending on training time and parameters).
+As part of my research, I compared the performance of TD(0) and TD(λ).
+Each configuration was trained five times for 25,000 games.
 
-Performance improves significantly with longer training (30k+ episodes).
+TD(λ) achieved a mean best evaluation score of 9,513, compared to 2,032
+using TD(0), an improvement of approximately 4.7 times.
+
+With further experimentation, my best-performing model achieved the
+4096 tile after training for 40,000 games.
+
+The model was then evaluated over 10,000 games, reaching the 1024 tile
+or higher in 56.33% of games and the 2048 tile in 10.92%.
+
+## Running the Demo
+
+Download and extract the repository, then run `2048AI.exe` from the
+`Build` folder. A trained model is included.
+
+### Controls
+
+- Space: Pause / Resume
+- Left / Right Arrow: Change playback speed
+- Shift + Arrow: Adjust speed more quickly
 
 ## Technologies
 
-* C++
-* Raylib (for visualisation)
-* Custom reinforcement learning framework
-
-## Future Improvements
-
-* Deeper training (100k+ episodes)
-* Improved pattern generation
-* Parallel training optimisation
-* Alternative value function approximators
+- C++17
+- Raylib 5.0
