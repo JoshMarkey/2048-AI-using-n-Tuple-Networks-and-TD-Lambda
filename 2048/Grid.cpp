@@ -36,52 +36,78 @@ void Grid::Reset()
     SpawnRandomTile();
 }
 
-void Grid::Draw()
+void Grid::Draw(int x, int y, int size, const Font& font)
 {
-    const int margin = 10;
-    const int winWidth = 800;
+    const int margin = 12;
     const int totalMargin = (gridSize + 1) * margin;
-    const int cellSize = (winWidth - totalMargin) / gridSize;
-    const int fontSize = cellSize / 3;
+    const int cellSize = (size - totalMargin) / gridSize;
+    const float baseFontSize = cellSize / 2.0f;
+    const float textSpacing = 1.0f;
 
+    //Draw board background
+    Rectangle boardRect = {
+        (float)x,
+        (float)y,
+        (float)size,
+        (float)size
+    };
+
+    DrawRectangleRounded(boardRect, 0.025f, 8, BOARD_BACKGROUND_COLOUR);
+
+    //Draw each tile
     for (int r = 0; r < gridSize; ++r)
     {
         for (int c = 0; c < gridSize; ++c)
         {
-            int x = margin + c * (cellSize + margin);
-            int y = margin + r * (cellSize + margin) + 150;
+            int tileX = x + margin + c * (cellSize + margin);
+            int tileY = y + margin + r * (cellSize + margin);
 
-            //Default colour
-            Color tileColor = GRID_BACKGROUND_COLOUR;
+            int value = tiles[r][c].getValue();
+            Color tileColour = GRID_BACKGROUND_COLOUR;
 
-            //Each tile is coloured differently
-            //If there is a tile, find its colour
-            if (tiles[r][c].getValue() != 0)
-            {
-                tileColor = tiles[r][c].getTileColor();
-            }
+            //Find tile colour
+            if (value != 0)
+                tileColour = tiles[r][c].getTileColor();
 
-            DrawRectangle(x, y, cellSize, cellSize, tileColor);
+            Rectangle tileRect = {
+                (float)tileX,
+                (float)tileY,
+                (float)cellSize,
+                (float)cellSize
+            };
 
-            //If empty, skip drawing text
-            if (tiles[r][c].getValue() == 0)
+            DrawRectangleRounded(tileRect, 0.06f, 8, tileColour);
+
+            //Skip text for empty tiles
+            if (value == 0)
                 continue;
 
-            //Draw the tile's value centered
-            std::string valueString = std::to_string(tiles[r][c].getValue());
-            const char* valueText = valueString.c_str();
+            //Measure tile number
+            std::string valueString = std::to_string(value);
+            float fontSize = baseFontSize;
 
             Vector2 textSize = MeasureTextEx(
-                GetFontDefault(),
-                valueText,
-                static_cast<float>(fontSize),
-                3
-            );
+                font, valueString.c_str(), fontSize, textSpacing);
 
-            int textX = x + (cellSize - static_cast<int>(textSize.x)) / 2;
-            int textY = y + (cellSize - static_cast<int>(textSize.y)) / 2 + 4;
+            //Reduce font size if the number is too wide
+            const float maxTextWidth = cellSize - margin * 2.0f;
 
-            DrawText(valueText, textX, textY, fontSize, FONT_COLOUR);
+            if (textSize.x > maxTextWidth)
+            {
+                fontSize *= maxTextWidth / textSize.x;
+
+                textSize = MeasureTextEx(
+                    font, valueString.c_str(), fontSize, textSpacing);
+            }
+
+            //Centre text within tile
+            Vector2 textPosition = {
+                tileX + (cellSize - textSize.x) / 2.0f,
+                tileY + (cellSize - textSize.y) / 2.0f
+            };
+
+            DrawTextEx(font, valueString.c_str(), textPosition,
+                fontSize, textSpacing, FONT_COLOUR);
         }
     }
 }

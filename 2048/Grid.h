@@ -21,7 +21,7 @@ public:
 
 	void Reset();
 
-	void Draw();
+	void Draw(int x, int y, int size, const Font& font);
 
 	bool CanMove();
 
@@ -47,9 +47,9 @@ public:
 
 	std::array<int, 16> GetFeatureArray();
 
-	const Color GRID_BACKGROUND_COLOUR = Color{ 204, 192, 179, 255 };
-	const Color WINDOW_BACKGROUND_COLOUR = Color{ 187, 173, 160, 255 };
-	const Color FONT_COLOUR = BLACK;
+	const Color GRID_BACKGROUND_COLOUR = { 57, 61, 68, 255 };
+	const Color BOARD_BACKGROUND_COLOUR = { 44, 47, 53, 255 };
+	const Color FONT_COLOUR = { 41, 39, 34, 255 };
 
 private:
 

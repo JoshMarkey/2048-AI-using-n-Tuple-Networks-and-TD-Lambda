@@ -33,14 +33,34 @@ public:
 	std::array<int, 16> GetFeatureArray() { return grid.GetFeatureArray(); }
 
 	//Runs the AI with a set agent, delay between moves so that visual analysis can be done
-	void RunAuto(double delayMs = 200.0);
+	void RunAuto(double initialDelayMs = 200.0, unsigned int initialSeed = 0);
 
 private:
 	Grid grid;
 	Agent& agent;
 	//Pixel size of the window
-	const int WINDOW_SIZE_X = 800;
-	const int WINDOW_SIZE_Y = 950;
+	const int WINDOW_SIZE_X = 1280;
+	const int WINDOW_SIZE_Y = 720;
+	const int BOARD_MARGIN = 48;
 	const int FPS = 60;
+
+	//HUD stuff
+	void DrawHUD(int x, int y);
+	void Move(Direction direction);
+
+	int moveCount = 0;
+	int gameNumber = 1;
+	bool autoMode = false;
+
+	const Color BACKGROUND_COLOUR = { 24, 26, 30, 255 }; //#181A1E
+	const Color HUD_TEXT_COLOUR = { 241, 243, 245, 255 }; //#F1F3F5
+	const Color HUD_LABEL_COLOUR = { 174, 183, 195, 255 }; //#AEB7C3
+
+	//Font importing
+	Font regularFont;
+	Font boldFont;
+
+	void LoadFonts();
+	void Close();
 
 };

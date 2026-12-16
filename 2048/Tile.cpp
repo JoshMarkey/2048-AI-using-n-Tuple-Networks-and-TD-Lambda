@@ -27,6 +27,7 @@ Color Tile::getTileColor()
 	case 512:  return Color { 237, 200, 80, 255 }; //#EDC850
 	case 1024: return Color { 237, 197, 063, 255 }; //#EDC53F
 	case 2048: return Color { 237, 194, 046, 255 }; //#EDC22E
+	case 4096: return Color{ 112, 179, 149, 255 }; //70B395
 	default:   return Color { 060, 58, 050, 255 }; //#3C3A32 for >2048 or unknown
 	}
 }
